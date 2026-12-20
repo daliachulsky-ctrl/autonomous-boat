@@ -10,9 +10,9 @@ const int rightTrigPin = 27;
 const int rightEchoPin = 33;
 
 // servo
-const int servoPin = 10;
-const int degreePin = 9;
-
+const int servoPin = 21;
+const int openDoorDegrees = 90;
+const int closeDoorDegrees = 180;
 
 Servo doorServo;
 // to avoid false distance readings of a pulse of the wrong sensor
@@ -28,20 +28,22 @@ void setup() {
   pinMode(rightEchoPin, INPUT);     // Echo receives the reflection
 
   doorServo.attach(servoPin);  // attaches the servo on pin to the servo object
-  Serial.begin(9600);               // Start serial monitor
+  Serial.begin(9600);          // Start serial monitor
 }
 
 void loop() {
   printDistancesFromSensors();
-  rotateServo(90);
+  rotateServo(openDoorDegrees);
+  rotateServo(closeDoorDegrees);
 
   delay(3000);
 }
 
-void rotateServo(int degrees){
+
+void rotateServo(int degrees) {
   doorServo.write(degrees);
-  const degrees = doorServo.read();
-  Serial.printf("Servo rotated %d degrees \n",degrees);
+  const int degreesRotated = doorServo.read();
+  Serial.printf("Servo rotated %d degrees \n", degreesRotated);
 }
 void printDistancesFromSensors() {
   int distanceFromFront = CalculateDistanceFroSensor(forwardTrigPin, forwardEchoPin);
