@@ -8,7 +8,6 @@ const int servoPin = 21;
 const int openDoorDegrees = 90;
 const int closeDoorDegrees = 180;
 
-Servo doorServo;
 
 // to avoid false distance readings of a pulse of the wrong sensor
 
@@ -18,12 +17,13 @@ void setup() {
   setupSensors();
   doorServo.attach(servoPin);  // attaches the servo on pin to the servo object
   setupEngines();
-
+  setupRemote();
 
   Serial.begin(9600);  // Start serial monitor
 }
 
 void loop() {
+  // tests
   printDistancesFromSensors();
   rotateServo(openDoorDegrees);
   rotateServo(closeDoorDegrees);
