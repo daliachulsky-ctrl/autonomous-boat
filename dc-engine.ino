@@ -35,6 +35,61 @@ void setupEngines() {
   }
 }
 
+void MoveLeftEngineForward(int duty) {
+  if (duty < 0 || duty > pow(2, speedResolution)) {
+    Serial.printf("left duty %d isn't within resolution boundaries\n", duty);
+    return;
+  }
+
+  digitalWrite(leftForwardPin, HIGH);
+  digitalWrite(leftBackwardPin, LOW);
+  ledcWrite(leftSpeedPin, duty);
+}
+
+void MoveLeftEngineBackward(int duty) {
+  if (duty < 0 || duty > pow(2, speedResolution)) {
+    Serial.printf("left duty %d isn't within resolution boundaries\n", duty);
+    return;
+  }
+
+  digitalWrite(leftForwardPin, LOW);
+  digitalWrite(leftBackwardPin, HIGH);
+  ledcWrite(leftSpeedPin, duty);
+}
+
+void MoveRightEngineForward(int duty) {
+  if (duty < 0 || duty > pow(2, speedResolution)) {
+    Serial.printf("right duty %d isn't within resolution boundaries\n", duty);
+    return;
+  }
+
+  digitalWrite(rightForwardPin, HIGH);
+  digitalWrite(rightBackwardPin, LOW);
+  ledcWrite(rightSpeedPin, duty);
+}
+
+void MoveRightEngineBackward(int duty) {
+  if (duty < 0 || duty > pow(2, speedResolution)) {
+    Serial.printf("right duty %d isn't within resolution boundaries\n", duty);
+    return;
+  }
+
+  digitalWrite(rightForwardPin, LOW);
+  digitalWrite(rightBackwardPin, HIGH);
+  ledcWrite(rightSpeedPin, duty);
+}
+
+void StopLeftEngine() {
+  digitalWrite(leftForwardPin, LOW);
+  digitalWrite(leftBackwardPin, LOW);
+  ledcWrite(leftSpeedPin, 0);
+}
+
+void StopRightEngine() {
+  digitalWrite(rightForwardPin, LOW);
+  digitalWrite(rightBackwardPin, LOW);
+  ledcWrite(rightSpeedPin, 0);
+}
 void MoveForward(int duty) {
   if (duty < 0 || duty > pow(2, speedResolution)) {
     Serial.printf("duty %d isn't within resolution boundries", duty);

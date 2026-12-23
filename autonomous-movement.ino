@@ -107,12 +107,6 @@ void initializeMap() {
   haveLastReadings = false;
 }
 
-// Replace this with your real FlySky switch reading.
-// Return true when the remote override switch is ON.
-bool remoteOverrideActive() {
-  return isOverrideSwitchUsed();
-}
-
 bool insideGrid(int row, int col) {
   return row >= 0 && row < GRID_ROWS && col >= 0 && col < GRID_COLS;
 }
@@ -173,11 +167,6 @@ void applyMoveToMap(Direction dir) {
 }
 
 void moveAutonomously() {
-  if (remoteOverrideActive()) {
-    Stop();
-    Serial.println("Remote override active - autonomous movement stopped");
-    return;
-  }
 
   Serial.printf("Current orientation: %s\n", getOrientationAsString(shipOrientation));
 

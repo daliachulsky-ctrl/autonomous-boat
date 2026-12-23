@@ -25,7 +25,9 @@ const int openDoorDegrees = 90;
 const int closeDoorDegrees = 180;
 
 
-// to avoid false distance readings of a pulse of the wrong sensor
+volatile bool remoteOverrideActiveFlag = false;
+
+
 
 void setup() {
 
@@ -66,7 +68,7 @@ void loop() {
   if (!remoteOverrideActiveFlag) {
     moveAutonomously();
   }
-  Stop()
+  Stop();
   // handle remote
 }
 void rotateServo(int degrees) {
