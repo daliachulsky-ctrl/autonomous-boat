@@ -1,4 +1,5 @@
 
+// TODO: speed no more than 70%
 #include <Math.h>
 //dc engines
 const int leftForwardPin = 1;
