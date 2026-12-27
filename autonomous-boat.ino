@@ -37,33 +37,14 @@ void setup() {
   setupEngines();
   setupRemote();
   initializeMap();
+  setupBluetooth();
   //interrupt and move to remote mode
   attachInterrupt(overrideSwitchChannel, onRemoteSwitchChange, RISING);
-  Serial.begin(9600);  // Start serial monitor
+  Serial.begin(115200);  // Start serial monitor
 }
 
 void loop() {
   // autonomous
-  Serial.print("testing dc engines");
-  MoveBackward(150);
-  delay(200);
-  Stop();
-  delay(200);
-
-  MoveForward(150);
-  delay(200);
-  Stop();
-  delay(200);
-
-  MoveLeft(150);
-  delay(200);
-  Stop();
-  delay(200);
-
-  MoveRight(150);
-  delay(200);
-  Stop();
-  delay(200);
 
   if (!remoteOverrideActiveFlag) {
     moveAutonomously();
