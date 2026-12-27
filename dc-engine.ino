@@ -34,7 +34,7 @@ void setupEngines() {
     ledcAttach(leftEngineRPwm, frequency, speedResolution) && ledcAttach(leftEngineLPwm, frequency, speedResolution);
 
   if (!isLeftEngineSetupSuccessful) {
-    Serial.printf("failed to attach left engine, pins %d/%d, frequency %d, resolution: %d\n",
+    printToBluetooth("failed to attach left engine, pins %d/%d, frequency %d, resolution: %d\n",
                   leftEngineRPwm, leftEngineLPwm, frequency, speedResolution);
   }
 
@@ -42,7 +42,7 @@ void setupEngines() {
     ledcAttach(rightEngineRPwm, frequency, speedResolution) && ledcAttach(rightEngineLPwm, frequency, speedResolution);
 
   if (!isRightEngineSetupSuccessful) {
-    Serial.printf("failed to attach right engine, pins %d/%d, frequency %d, resolution: %d\n",
+    printToBluetooth("failed to attach right engine, pins %d/%d, frequency %d, resolution: %d\n",
                   rightEngineRPwm, rightEngineLPwm, frequency, speedResolution);
   }
 }
@@ -51,7 +51,7 @@ void setupEngines() {
 
 void MoveLeftEngineForward(int duty) {
   if (duty < 0 || duty > maxDuty) {
-    Serial.printf("left duty %d isn't within resolution boundaries\n", duty);
+    printToBluetooth("left duty %d isn't within resolution boundaries\n", duty);
     return;
   }
   digitalWrite(leftEngineREnable, HIGH);
@@ -62,7 +62,7 @@ void MoveLeftEngineForward(int duty) {
 
 void MoveLeftEngineBackward(int duty) {
   if (duty < 0 || duty > maxDuty) {
-    Serial.printf("left duty %d isn't within resolution boundaries\n", duty);
+    printToBluetooth("left duty %d isn't within resolution boundaries\n", duty);
     return;
   }
   digitalWrite(leftEngineREnable, HIGH);
@@ -73,7 +73,7 @@ void MoveLeftEngineBackward(int duty) {
 
 void MoveRightEngineForward(int duty) {
   if (duty < 0 || duty > maxDuty) {
-    Serial.printf("right duty %d isn't within resolution boundaries\n", duty);
+    printToBluetooth("right duty %d isn't within resolution boundaries\n", duty);
     return;
   }
   digitalWrite(rightEngineREnable, HIGH);
@@ -84,7 +84,7 @@ void MoveRightEngineForward(int duty) {
 
 void MoveRightEngineBackward(int duty) {
   if (duty < 0 || duty > maxDuty) {
-    Serial.printf("right duty %d isn't within resolution boundaries\n", duty);
+    printToBluetooth("right duty %d isn't within resolution boundaries\n", duty);
     return;
   }
   digitalWrite(rightEngineREnable, HIGH);
@@ -112,45 +112,45 @@ void StopRightEngine() {
 
 void MoveForward(int duty) {
   if (duty < 0 || duty > maxDuty) {
-    Serial.printf("duty %d isn't within resolution boundaries\n", duty);
+    printToBluetooth("duty %d isn't within resolution boundaries\n", duty);
     return;
   }
   MoveLeftEngineForward(duty);
   MoveRightEngineForward(duty);
-  Serial.printf("The ship is moving forward\n");
+  printToBluetooth("The ship is moving forward\n");
 }
 
 void MoveBackward(int duty) {
   if (duty < 0 || duty > maxDuty) {
-    Serial.printf("duty %d isn't within resolution boundaries\n", duty);
+    printToBluetooth("duty %d isn't within resolution boundaries\n", duty);
     return;
   }
   MoveLeftEngineBackward(duty);
   MoveRightEngineBackward(duty);
-  Serial.printf("The ship is moving backward\n");
+  printToBluetooth("The ship is moving backward\n");
 }
 
 void MoveLeft(int duty) {
   if (duty < 0 || duty > maxDuty) {
-    Serial.printf("duty %d isn't within resolution boundaries\n", duty);
+    printToBluetooth("duty %d isn't within resolution boundaries\n", duty);
     return;
   }
   MoveLeftEngineForward(duty);
-  Serial.printf("The ship is moving left\n");
+  printToBluetooth("The ship is moving left\n");
 }
 
 void MoveRight(int duty) {
   if (duty < 0 || duty > maxDuty) {
-    Serial.printf("duty %d isn't within resolution boundaries\n", duty);
+    printToBluetooth("duty %d isn't within resolution boundaries\n", duty);
     return;
   }
   MoveRightEngineForward(duty);
-  Serial.printf("The ship is moving right\n");
+  printToBluetooth("The ship is moving right\n");
 }
 
 void Stop() {
-  Serial.printf("stopping the ship\n");
+  printToBluetooth("stopping the ship\n");
   StopLeftEngine();
   StopRightEngine();
-  Serial.printf("The ship has stopped\n");
+  printToBluetooth("The ship has stopped\n");
 }

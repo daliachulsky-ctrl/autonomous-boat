@@ -99,7 +99,7 @@ void operateDCEngines() {
   setLeftEngine(leftDirection, leftDuty);
   setRightEngine(rightDirection, rightDuty);
 
-  Serial.printf(
+  printToBluetooth(
     "Left: %d -> dir %d duty %d | Right: %d -> dir %d duty %d\n",
     leftValue, leftDirection, leftDuty,
     rightValue, rightDirection, rightDuty
@@ -111,6 +111,6 @@ void operateServo() {
   if (servoValue == 0) {
     Serial.print("no signal to servo, remote is to far or not operating");
   }
-  Serial.printf("steering servo with signal %d \n", servoValue);
+  printToBluetooth("steering servo with signal %d \n", servoValue);
   doorServo.writeMicroseconds(servoValue);
 }

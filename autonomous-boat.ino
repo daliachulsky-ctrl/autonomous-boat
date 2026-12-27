@@ -45,21 +45,32 @@ void setup() {
 
 void loop() {
   // autonomous
-
-  if (!remoteOverrideActiveFlag) {
-    moveAutonomously();
-  }
+  MoveForward(150);
+  delay(200);
+  Stop();
+   MoveBackward(150);
+  delay(200);
+  Stop();
+   MoveLeft(150);
+  delay(200);
+  Stop();
+   MoveRight(150);
+  delay(200);
+  Stop();
+  // if (!remoteOverrideActiveFlag) {
+  //   moveAutonomously();
+  // }
   Stop();
   // handle remote
 }
 void rotateServo(int degrees) {
   doorServo.write(degrees);
   const int degreesRotated = doorServo.read();
-  Serial.printf("Servo rotated %d degrees \n", degreesRotated);
+  printToBluetooth("Servo rotated %d degrees \n", degreesRotated);
 }
 void printDistancesFromSensors() {
   int distanceFromFront = getFrontDistance();
   int distanceFromLeft = getLeftDistance();
   int distanceFromRight = getRightDistance();
-  Serial.printf("Distance From Front: %d cm , distance from left: %d cm , Distance From Right: %d cm \n", distanceFromFront, distanceFromLeft, distanceFromRight);
+  printToBluetooth("Distance From Front: %d cm , distance from left: %d cm , Distance From Right: %d cm \n", distanceFromFront, distanceFromLeft, distanceFromRight);
 }

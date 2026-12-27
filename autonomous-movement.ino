@@ -3,8 +3,8 @@ const int GRID_ROWS = 32;
 const int GRID_COLS = 32;
 
 const int8_t CELL_UNKNOWN = -1;
-const int8_t CELL_VALID   =  1;
-const int8_t CELL_WALL    =  0;
+const int8_t CELL_VALID = 1;
+const int8_t CELL_WALL = 0;
 
 int8_t mapGrid[GRID_ROWS][GRID_COLS];
 
@@ -12,25 +12,25 @@ int shipRow = GRID_ROWS / 2;
 int shipCol = GRID_COLS / 2;
 
 int lastFront = -1;
-int lastLeft  = -1;
+int lastLeft = -1;
 int lastRight = -1;
 bool haveLastReadings = false;
 
-const int minDistance          = 30;  // cm
-const int sameReadingTolerance = 1;   // cm
-const int autonomousSpeed      = 150; // duty
-const int moveTimeMs           = 400;
+const int minDistance = 30;          // cm
+const int sameReadingTolerance = 1;  // cm
+const int autonomousSpeed = 150;     // duty
+const int moveTimeMs = 400;
 
 
 
 Orientation shipOrientation = ORIENT_FORWARD;
 
 
-const char* getOrientationAsString(Orientation o) {
+const char *getOrientationAsString(Orientation o) {
   switch (o) {
     case ORIENT_FORWARD: return "FORWARD";
-    case ORIENT_LEFT:    return "LEFT";
-    case ORIENT_RIGHT:   return "RIGHT";
+    case ORIENT_LEFT: return "LEFT";
+    case ORIENT_RIGHT: return "RIGHT";
   }
   return "UNKNOWN";
 }
@@ -39,21 +39,49 @@ const char* getOrientationAsString(Orientation o) {
 bool deltaForDirection(Direction dir, int &dRow, int &dCol) {
   switch (shipOrientation) {
     case ORIENT_FORWARD:
-      if (dir == DIR_FORWARD) { dRow =  1; dCol =  0; return true; }
-      if (dir == DIR_RIGHT)   { dRow =  0; dCol =  1; return true; }
-      if (dir == DIR_LEFT)    { dRow =  0; dCol = -1; return true; }
+      if (dir == DIR_FORWARD) {
+        dRow = 1;
+        dCol = 0;
+        return true;
+      }
+      if (dir == DIR_RIGHT) {
+        dRow = 0;
+        dCol = 1;
+        return true;
+      }
+      if (dir == DIR_LEFT) {
+        dRow = 0;
+        dCol = -1;
+        return true;
+      }
       break;
 
     case ORIENT_LEFT:
-      if (dir == DIR_FORWARD) { dRow =  0; dCol = -1; return true; }
-      if (dir == DIR_RIGHT)   { dRow = -1; dCol =  0; return true; }
-      if (dir == DIR_LEFT)    { return false; }  // rejected: would circle left
+      if (dir == DIR_FORWARD) {
+        dRow = 0;
+        dCol = -1;
+        return true;
+      }
+      if (dir == DIR_RIGHT) {
+        dRow = -1;
+        dCol = 0;
+        return true;
+      }
+      if (dir == DIR_LEFT) { return false; }  // rejected: would circle left
       break;
 
     case ORIENT_RIGHT:
-      if (dir == DIR_FORWARD) { dRow =  0; dCol =  1; return true; }
-      if (dir == DIR_LEFT)    { dRow = -1; dCol =  0; return true; }
-      if (dir == DIR_RIGHT)   { return false; }  // rejected: would circle right
+      if (dir == DIR_FORWARD) {
+        dRow = 0;
+        dCol = 1;
+        return true;
+      }
+      if (dir == DIR_LEFT) {
+        dRow = -1;
+        dCol = 0;
+        return true;
+      }
+      if (dir == DIR_RIGHT) { return false; }  // rejected: would circle right
       break;
   }
 
@@ -63,7 +91,7 @@ bool deltaForDirection(Direction dir, int &dRow, int &dCol) {
 void updateOrientation(Direction dir) {
   switch (shipOrientation) {
     case ORIENT_FORWARD:
-      if (dir == DIR_LEFT)  shipOrientation = ORIENT_LEFT;
+      if (dir == DIR_LEFT) shipOrientation = ORIENT_LEFT;
       if (dir == DIR_RIGHT) shipOrientation = ORIENT_RIGHT;
       break;
 
@@ -168,25 +196,21 @@ void applyMoveToMap(Direction dir) {
 
 void moveAutonomously() {
 
-  Serial.printf("Current orientation: %s\n", getOrientationAsString(shipOrientation));
+  printToBluetooth("Current orientation: %s\n", getOrientationAsString(shipOrientation));
 
   int front = getFrontDistance();
-  int left  = getLeftDistance();
+  int left = getLeftDistance();
   int right = getRightDistance();
 
-  Serial.printf(
+  printToBluetooth(
     "Distance From Front: %d cm , distance from left: %d cm , Distance From Right: %d cm \n",
-    front, left, right
-  );
+    front, left, right);
 
   bool sameReadings =
-    haveLastReadings &&
-    abs(front - lastFront) <= sameReadingTolerance &&
-    abs(left  - lastLeft)  <= sameReadingTolerance &&
-    abs(right - lastRight) <= sameReadingTolerance;
+    haveLastReadings && abs(front - lastFront) <= sameReadingTolerance && abs(left - lastLeft) <= sameReadingTolerance && abs(right - lastRight) <= sameReadingTolerance;
 
   lastFront = front;
-  lastLeft  = left;
+  lastLeft = left;
   lastRight = right;
   haveLastReadings = true;
 
@@ -206,8 +230,8 @@ void moveAutonomously() {
       shipCol--;
     }
 
-    Serial.println("Same readings in all directions - marked wall and moved backward");
-    Serial.printf("New orientation: %s\n", getOrientationAsString(shipOrientation));
+    printToBluetooth("Same readings in all directions - marked wall and moved backward");
+    printToBluetooth("New orientation: %s\n", getOrientationAsString(shipOrientation));
     return;
   }
 
@@ -221,13 +245,13 @@ void moveAutonomously() {
 
   if (chosen == DIR_NONE) {
     Stop();
-    Serial.println("No valid direction found");
+    printToBluetooth("No valid direction found");
     return;
   }
 
   driveOneCell(chosen);
   applyMoveToMap(chosen);
 
-  Serial.printf("Moved. New position: row=%d col=%d\n", shipRow, shipCol);
-  Serial.printf("New orientation: %s\n", getOrientationAsString(shipOrientation));
+  printToBluetooth("Moved. New position: row=%d col=%d\n", shipRow, shipCol);
+  printToBluetooth("New orientation: %s\n", getOrientationAsString(shipOrientation));
 }
