@@ -52,15 +52,18 @@ void loop() {
       printToBluetooth("received command %s from bluetooth, moving to override mode \n", command);
       remoteOverrideActiveFlag = true;
       if (command == OPEN || command == CLOSE) {
+        printToBluetooth("servo command \n");
         operateServo(command);
       } else {
+        // doesn't get to this branch for some reason
+        printToBluetooth("dc engine command \n");
         operateDcEngines(command);
       }
-    }}
-    if (!remoteOverrideActiveFlag) {
-      moveAutonomously();
     }
-  
+  }
+  if (!remoteOverrideActiveFlag) {
+    moveAutonomously();
+  }
 }
 
 void testEngine() {

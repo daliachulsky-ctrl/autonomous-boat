@@ -230,7 +230,7 @@ void moveAutonomously() {
       shipCol--;
     }
 
-    printToBluetooth("Same readings in all directions - marked wall and moved backward");
+    printToBluetooth("Same readings in all directions - marked wall and moved backward \n");
     printToBluetooth("New orientation: %s\n", getOrientationAsString(shipOrientation));
     return;
   }
