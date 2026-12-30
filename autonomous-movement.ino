@@ -163,7 +163,7 @@ Direction pickDirection(int front, int left, int right) {
   if (left > minDistance && canMoveDirection(DIR_LEFT)) {
     return DIR_LEFT;
   }
-  return DIR_NONE;
+  return DIR_BACKWARD;
 }
 
 void driveOneCell(Direction dir) {
@@ -246,7 +246,7 @@ void moveAutonomously() {
 
   Direction chosen = pickDirection(front, left, right);
 
-  if (chosen == DIR_NONE) {
+  if (chosen == DIR_BACKWARD) {
     Stop();
     printToBluetooth("No valid direction found \n");
     return;

@@ -5,7 +5,7 @@
 void setupBluetooth();
 
 enum Direction {
-  DIR_NONE,
+  DIR_BACKWARD,
   DIR_FORWARD,
   DIR_RIGHT,
   DIR_LEFT

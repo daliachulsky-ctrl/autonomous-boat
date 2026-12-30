@@ -18,6 +18,11 @@ const int speedResolution = 8;
 const int frequency = 20000;
 const int maxDuty = (1 << speedResolution) - 1;  // 255 at 8-bit, not 256
 
+Direction lastDirection = DIR_FORWARD;
+bool hasMoved = false;
+const int brakePulseMs = 120;       // how long to counter-move before stopping
+const int brakeDuty = maxDuty / 2;  // half speed is usually enough
+
 void setupEngines() {
   // Enables are inputs to the BTS7960: HIGH = bridge active
   pinMode(leftEngineREnable, OUTPUT);
@@ -115,6 +120,8 @@ void MoveBackward(int duty) {
     printToBluetooth("duty %d isn't within resolution boundaries\n", duty);
     return;
   }
+  lastDirection = DIR_BACKWARD;
+  hasMoved = true;
   MoveLeftEngineLeft(duty);
   MoveRightEngineRight(duty);
   printToBluetooth("The ship is moving forward\n");
@@ -125,6 +132,8 @@ void MoveForward(int duty) {
     printToBluetooth("duty %d isn't within resolution boundaries\n", duty);
     return;
   }
+  lastDirection = DIR_FORWARD;
+  hasMoved = true;
   MoveLeftEngineRight(duty);
   MoveRightEngineLeft(duty);
   printToBluetooth("The ship is moving backward\n");
@@ -135,6 +144,8 @@ void MoveLeft() {
     printToBluetooth("duty %d isn't within resolution boundaries\n", turnSpeedMain);
     return;
   }
+  lastDirection = DIR_LEFT;
+  hasMoved = true;
   MoveLeftEngineLeft(turnSpeedMain);
   MoveRightEngineLeft(turnSpeedSecondary);
 
@@ -146,14 +157,48 @@ void MoveRight() {
     printToBluetooth("duty %d isn't within resolution boundaries\n", turnSpeedMain);
     return;
   }
+  lastDirection = DIR_RIGHT;
+  hasMoved = true;
   MoveRightEngineRight(turnSpeedMain);
   MoveLeftEngineRight(turnSpeedSecondary);
 
   printToBluetooth("The ship is moving right at duty left %d and duty right %d \n", turnSpeedSecondary, turnSpeedMain);
 }
 
+void BrakeBeforeStop() {
+  if (!hasMoved) {
+    return;
+  }
+
+  switch (lastDirection) {
+    case DIR_FORWARD:
+      MoveLeftEngineLeft(brakeDuty);
+      MoveRightEngineRight(brakeDuty);
+      break;
+
+    case DIR_BACKWARD:
+      MoveLeftEngineRight(brakeDuty);
+      MoveRightEngineLeft(brakeDuty);
+      break;
+
+    case DIR_LEFT:
+      MoveLeftEngineRight(brakeDuty);
+      MoveRightEngineRight(brakeDuty);
+      break;
+
+    case DIR_RIGHT:
+      MoveLeftEngineLeft(brakeDuty);
+      MoveRightEngineLeft(brakeDuty);
+      break;
+  }
+
+  delay(brakePulseMs);
+  hasMoved = false;
+}
 void Stop() {
   printToBluetooth("stopping the ship\n");
+  BrakeBeforeStop();
+
   StopLeftEngine();
   StopRightEngine();
   printToBluetooth("The ship has stopped\n");
