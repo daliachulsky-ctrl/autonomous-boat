@@ -1,4 +1,4 @@
-// TODO: cap speed at no more than 70% (max duty ≈ 178 of 255 at 8-bit)
+
 #include <Math.h>
 
 // ---- Left BTS7960 driver ----

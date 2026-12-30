@@ -3,7 +3,6 @@
 #include "BluetoothSerial.h"
 
 void setupBluetooth();
-void onRemoteSwitchChange();
 
 enum Direction {
   DIR_NONE,
@@ -32,8 +31,6 @@ BluetoothSerial SerialBT;
 
 
 void setup() {
-
-
   setupSensors();
   doorServo.attach(servoPin);  // attaches the servo on pin to the servo object
   setupEngines();
@@ -64,27 +61,6 @@ void loop() {
   if (!remoteOverrideActiveFlag) {
     moveAutonomously();
   }
-}
-
-void testEngine() {
-  // MoveForward(150);
-  // delay(200);
-  // Stop();
-  // MoveBackward(150);
-  // delay(200);
-  // Stop();
-  // MoveLeft(150);
-  // delay(200);
-  // Stop();
-  // MoveRight(150);
-  // delay(200);
-  // Stop();
-}
-void rotateServo(int degrees) {
-  int microseconds = degrees == 0 ? 800 : 1800;
-  doorServo.writeMicroseconds(degrees);
-  const int degreesRotated = doorServo.read();
-  printToBluetooth("Servo rotated %d degrees \n", degreesRotated);
 }
 void printDistancesFromSensors() {
   int distanceFromFront = getFrontDistance();

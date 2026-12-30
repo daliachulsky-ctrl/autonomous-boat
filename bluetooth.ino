@@ -2,11 +2,6 @@ using namespace std;
 
 #include "BluetoothSerial.h"
 
-
-
-
-
-
 void setupBluetooth() {
   SerialBT.begin("ESP32test");
 }
@@ -70,12 +65,4 @@ bool operateServo(String command) {
     return true;
   }
   return false;
-}
-
-void ARDUINO_ISR_ATTR onRemoteSwitchChange() {
-  remoteOverrideActiveFlag = false;
-  if (SerialBT.available()) {
-    String command = SerialBT.readStringUntil('\n');
-    remoteOverrideActiveFlag = command != "" ? true : false;
-  }
 }
