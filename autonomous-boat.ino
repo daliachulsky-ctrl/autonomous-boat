@@ -54,8 +54,11 @@ void loop() {
       if (command == OPEN || command == CLOSE) {
         printToBluetooth("servo command \n");
         operateServo(command);
+      } else if (command == "reset") {
+        remoteOverrideActiveFlag = false;
+        initializeMap();
+        return;
       } else {
-        // doesn't get to this branch for some reason
         printToBluetooth("dc engine command \n");
         operateDcEngines(command);
       }
