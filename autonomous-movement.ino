@@ -11,6 +11,8 @@ int8_t mapGrid[GRID_ROWS][GRID_COLS];
 int shipRow = 0;
 int shipCol = GRID_COLS / 2;
 
+
+
 int lastFront = -1;
 int lastLeft = -1;
 int lastRight = -1;
@@ -18,7 +20,7 @@ bool haveLastReadings = false;
 
 const int minDistance = 5;          // cm
 const int sameReadingTolerance = 0;  // cm
-const int autonomousSpeed = 150;     // duty
+const int autonomousSpeed = 128;     // duty
 const int moveTimeMs = 2000;
 
 

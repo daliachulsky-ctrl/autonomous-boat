@@ -21,7 +21,7 @@ void printToBluetooth(const char* format, ...) {
 }
 
 bool operateDcEngines(String command) {
-  int duty = 255;
+  int duty = 128;
   printToBluetooth("raw=[%s] len=%d\n", command.c_str(), command.length());
   if (command == "forward") {
     MoveForward(duty);

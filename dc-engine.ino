@@ -49,18 +49,7 @@ void setupEngines() {
 
 // ---------- Single engine control ----------
 
-void MoveLeftEngineForward(int duty) {
-  if (duty < 0 || duty > maxDuty) {
-    printToBluetooth("left duty %d isn't within resolution boundaries\n", duty);
-    return;
-  }
-  digitalWrite(leftEngineREnable, HIGH);
-  digitalWrite(leftEngineLEnable, HIGH);
-  ledcWrite(leftEngineRPwm, duty);
-  ledcWrite(leftEngineLPwm, 0);
-}
-
-void MoveLeftEngineBackward(int duty) {
+void MoveLeftEngineLeft(int duty) {
   if (duty < 0 || duty > maxDuty) {
     printToBluetooth("left duty %d isn't within resolution boundaries\n", duty);
     return;
@@ -71,7 +60,18 @@ void MoveLeftEngineBackward(int duty) {
   ledcWrite(leftEngineLPwm, duty);
 }
 
-void MoveRightEngineForward(int duty) {
+void MoveLeftEngineRight(int duty) {
+  if (duty < 0 || duty > maxDuty) {
+    printToBluetooth("left duty %d isn't within resolution boundaries\n", duty);
+    return;
+  }
+  digitalWrite(leftEngineREnable, HIGH);
+  digitalWrite(leftEngineLEnable, HIGH);
+  ledcWrite(leftEngineRPwm, duty);
+  ledcWrite(leftEngineLPwm, 0);
+}
+
+void MoveRightEngineRight(int duty) {
   if (duty < 0 || duty > maxDuty) {
     printToBluetooth("right duty %d isn't within resolution boundaries\n", duty);
     return;
@@ -82,7 +82,7 @@ void MoveRightEngineForward(int duty) {
   ledcWrite(rightEngineLPwm, 0);
 }
 
-void MoveRightEngineBackward(int duty) {
+void MoveRightEngineLeft(int duty) {
   if (duty < 0 || duty > maxDuty) {
     printToBluetooth("right duty %d isn't within resolution boundaries\n", duty);
     return;
@@ -110,23 +110,23 @@ void StopRightEngine() {
 
 // ---------- Ship-level control ----------
 
-void MoveForward(int duty) {
-  if (duty < 0 || duty > maxDuty) {
-    printToBluetooth("duty %d isn't within resolution boundaries\n", duty);
-    return;
-  }
-  MoveLeftEngineForward(duty);
-  MoveRightEngineForward(duty);
-  printToBluetooth("The ship is moving forward\n");
-}
-
 void MoveBackward(int duty) {
   if (duty < 0 || duty > maxDuty) {
     printToBluetooth("duty %d isn't within resolution boundaries\n", duty);
     return;
   }
-  MoveLeftEngineBackward(duty);
-  MoveRightEngineBackward(duty);
+  MoveLeftEngineLeft(duty);
+  MoveRightEngineRight(duty);
+  printToBluetooth("The ship is moving forward\n");
+}
+
+void MoveForward(int duty) {
+  if (duty < 0 || duty > maxDuty) {
+    printToBluetooth("duty %d isn't within resolution boundaries\n", duty);
+    return;
+  }
+  MoveLeftEngineRight(duty);
+  MoveRightEngineLeft(duty);
   printToBluetooth("The ship is moving backward\n");
 }
 
@@ -136,7 +136,7 @@ void MoveLeft(int duty) {
     return;
   }
   StopRightEngine();
-  MoveLeftEngineForward(duty);
+  MoveLeftEngineLeft(duty);
   printToBluetooth("The ship is moving left\n");
 }
 
@@ -146,7 +146,7 @@ void MoveRight(int duty) {
     return;
   }
   StopLeftEngine();
-  MoveRightEngineForward(duty);
+  MoveRightEngineRight(duty);
   printToBluetooth("The ship is moving right\n");
 }
 
