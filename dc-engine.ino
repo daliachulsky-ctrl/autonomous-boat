@@ -1,4 +1,4 @@
-// TODO: cap speed at no more than 70% (max duty ≈ 178 of 255 at 8-bit)
+
 #include <Math.h>
 
 // ---- Left BTS7960 driver ----
@@ -35,7 +35,7 @@ void setupEngines() {
 
   if (!isLeftEngineSetupSuccessful) {
     printToBluetooth("failed to attach left engine, pins %d/%d, frequency %d, resolution: %d\n",
-                  leftEngineRPwm, leftEngineLPwm, frequency, speedResolution);
+                     leftEngineRPwm, leftEngineLPwm, frequency, speedResolution);
   }
 
   bool isRightEngineSetupSuccessful =
@@ -43,7 +43,7 @@ void setupEngines() {
 
   if (!isRightEngineSetupSuccessful) {
     printToBluetooth("failed to attach right engine, pins %d/%d, frequency %d, resolution: %d\n",
-                  rightEngineRPwm, rightEngineLPwm, frequency, speedResolution);
+                     rightEngineRPwm, rightEngineLPwm, frequency, speedResolution);
   }
 }
 
@@ -135,6 +135,7 @@ void MoveLeft(int duty) {
     printToBluetooth("duty %d isn't within resolution boundaries\n", duty);
     return;
   }
+  StopRightEngine();
   MoveLeftEngineForward(duty);
   printToBluetooth("The ship is moving left\n");
 }
@@ -144,6 +145,7 @@ void MoveRight(int duty) {
     printToBluetooth("duty %d isn't within resolution boundaries\n", duty);
     return;
   }
+  StopLeftEngine();
   MoveRightEngineForward(duty);
   printToBluetooth("The ship is moving right\n");
 }

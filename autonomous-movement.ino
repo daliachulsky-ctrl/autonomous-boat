@@ -8,7 +8,7 @@ const int8_t CELL_WALL = 0;
 
 int8_t mapGrid[GRID_ROWS][GRID_COLS];
 
-int shipRow = GRID_ROWS / 2;
+int shipRow = 0;
 int shipCol = GRID_COLS / 2;
 
 int lastFront = -1;
@@ -16,10 +16,10 @@ int lastLeft = -1;
 int lastRight = -1;
 bool haveLastReadings = false;
 
-const int minDistance = 30;          // cm
-const int sameReadingTolerance = 1;  // cm
+const int minDistance = 5;          // cm
+const int sameReadingTolerance = 0;  // cm
 const int autonomousSpeed = 150;     // duty
-const int moveTimeMs = 400;
+const int moveTimeMs = 2000;
 
 
 
@@ -230,7 +230,7 @@ void moveAutonomously() {
       shipCol--;
     }
 
-    printToBluetooth("Same readings in all directions - marked wall and moved backward");
+    printToBluetooth("Same readings in all directions - marked wall and moved backward \n");
     printToBluetooth("New orientation: %s\n", getOrientationAsString(shipOrientation));
     return;
   }
@@ -245,7 +245,7 @@ void moveAutonomously() {
 
   if (chosen == DIR_NONE) {
     Stop();
-    printToBluetooth("No valid direction found");
+    printToBluetooth("No valid direction found \n");
     return;
   }
 

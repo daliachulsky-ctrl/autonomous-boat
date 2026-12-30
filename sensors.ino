@@ -1,13 +1,13 @@
 
 // sensors
-const int forwardTrigPin = 15;
-const int forwardEchoPin = 35;
-const int leftTrigPin = 4;
-const int leftEchoPin = 34;
+const int forwardTrigPin = 2;
+const int forwardEchoPin = 23;
+const int leftTrigPin = 12;
+const int leftEchoPin = 13;
 const int rightTrigPin = 27;
 const int rightEchoPin = 33;
 
-const int timeoutBetweenPulses = 30000;
+const int timeoutBetweenPulses = 30000L;
 
 void setupSensors() {
   pinMode(forwardTrigPin, OUTPUT);  // Trigger sends the pulse
@@ -32,8 +32,8 @@ int CalculateDistanceFroSensor(int triggerPin, int EchoPin) {
   // Time how long the echo stays HIGH (microseconds)
   int duration = pulseIn(EchoPin, HIGH, timeoutBetweenPulses);
 
-  // Convert to centimeters (sound ~0.034 cm/µs, halved for round trip)
-  return duration * 0.034 / 2;
+  // Convert to centimeters (sound ~0.0343 cm/µs, halved for round trip)
+  return duration * 0.0343 / 2;
 }
 
 // Forward sensor

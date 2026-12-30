@@ -1,7 +1,6 @@
-
+using namespace std;
 
 #include "BluetoothSerial.h"
-BluetoothSerial SerialBT;
 
 void setupBluetooth() {
   SerialBT.begin("ESP32test");
@@ -18,5 +17,52 @@ void printToBluetooth(const char* format, ...) {
   if (SerialBT.hasClient()) {
     SerialBT.print(buffer);
   }
-  printf("%s",buffer);
+  printf("%s", buffer);
+}
+
+bool operateDcEngines(String command) {
+  int duty = 255;
+  printToBluetooth("raw=[%s] len=%d\n", command.c_str(), command.length());
+  if (command == "forward") {
+    MoveForward(duty);
+    delay(200);
+    return true;
+  }
+  if (command == "backward") {
+    MoveBackward(duty);
+    delay(200);
+    return true;
+  }
+  if (command == "left") {
+    MoveLeft(duty);
+    delay(200);
+    return true;
+  }
+  if (command == "right") {
+    MoveRight(duty);
+    delay(200);
+    return true;
+  }
+  if (command == "stop") {
+    Stop();
+    delay(200);
+    return true;
+  }
+  return false;
+}
+
+bool operateServo(String command) {
+  if (SerialBT.available()) {
+    printToBluetooth("raw=[%s] len=%d\n", command.c_str(), command.length());
+    int degreeValue = command == OPEN ? 1800 : 800;
+    printToBluetooth("received degree %d \n", degreeValue);
+    if (degreeValue != 0) {
+      doorServo.writeMicroseconds(degreeValue);
+      int degreesRotated = doorServo.read();
+      printToBluetooth("Servo rotated %d degrees \n", degreesRotated);
+      delay(200);
+    }
+    return true;
+  }
+  return false;
 }
