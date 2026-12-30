@@ -1,11 +1,11 @@
 
 // sensors
-const int forwardTrigPin = 2;
-const int forwardEchoPin = 23;
-const int leftTrigPin = 12;
-const int leftEchoPin = 13;
-const int rightTrigPin = 27;
-const int rightEchoPin = 33;
+const int forwardTrigPin = 22;
+const int forwardEchoPin = 27;
+const int leftTrigPin = 2;
+const int leftEchoPin = 23;
+const int rightTrigPin = 12;
+const int rightEchoPin = 13;
 
 const int timeoutBetweenPulses = 30000L;
 

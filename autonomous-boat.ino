@@ -29,8 +29,8 @@ const String CLOSE = "close";
 
 BluetoothSerial SerialBT;
 
-const int turnSpeedMain = 0.8 * 255;
-const int turnSpeedSecondary = 0.2 * 255;
+const int turnSpeedMain = 0.6 * 255;
+const int turnSpeedSecondary = 0.4 * 255;
 
 
 void setup() {
@@ -56,6 +56,7 @@ void loop() {
         operateServo(command);
       } else if (command == "reset") {
         remoteOverrideActiveFlag = false;
+        Stop();
         initializeMap();
         return;
       } else {
