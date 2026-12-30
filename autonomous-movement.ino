@@ -18,10 +18,11 @@ int lastLeft = -1;
 int lastRight = -1;
 bool haveLastReadings = false;
 
-const int minDistance = 5;          // cm
-const int sameReadingTolerance = 0;  // cm
+const int minDistance = 30;          // cm
+const int sameReadingTolerance = 1;  // cm
 const int autonomousSpeed = 128;     // duty
-const int moveTimeMs = 2000;
+const int moveTimeMs = 2000;         //milis
+
 
 
 
@@ -171,10 +172,10 @@ void driveOneCell(Direction dir) {
       MoveForward(autonomousSpeed);
       break;
     case DIR_RIGHT:
-      MoveRight(autonomousSpeed);
+      MoveRight();
       break;
     case DIR_LEFT:
-      MoveLeft(autonomousSpeed);
+      MoveLeft();
       break;
     default:
       return;

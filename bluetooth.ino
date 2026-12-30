@@ -34,12 +34,12 @@ bool operateDcEngines(String command) {
     return true;
   }
   if (command == "left") {
-    MoveLeft(duty);
+    MoveLeft();
     delay(200);
     return true;
   }
   if (command == "right") {
-    MoveRight(duty);
+    MoveRight();
     delay(200);
     return true;
   }

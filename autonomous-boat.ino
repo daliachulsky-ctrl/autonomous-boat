@@ -29,6 +29,9 @@ const String CLOSE = "close";
 
 BluetoothSerial SerialBT;
 
+const int turnSpeedMain = 0.8 * 255;
+const int turnSpeedSecondary = 0.2 * 255;
+
 
 void setup() {
   setupSensors();
